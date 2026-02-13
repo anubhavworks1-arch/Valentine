@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create & Unlock Your Valentine Surprise 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:white;
+overflow-x:hidden;
+}
+.radial{
+background:radial-gradient(circle at center, rgba(255,0,60,0.08), white 60%);
+}
+h1,h2,h3{
+font-family:'Playfair Display',serif;
+color:#e60023;
+}
+.container{
+padding:30px;
+text-align:center;
+}
+input,select,textarea{
+width:90%;
+max-width:420px;
+padding:14px;
+margin:8px;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:15px;
+}
+button{
+padding:14px 26px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+background:linear-gradient(90deg,#ff003c,#ff4d6d);
+color:white;
+font-weight:600;
+transition:0.3s;
+}
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(255,0,60,0.2);
+}
+.counter{
+font-weight:600;
+color:#e60023;
+margin-top:10px;
+}
+.badge{
+display:inline-block;
+background:#e60023;
+color:white;
+padding:6px 16px;
+border-radius:30px;
+font-size:13px;
+}
+.glow{
+animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+.popup-box{
+background:white;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:350px;
+text-align:center;
+}
+.promise{
+margin:15px auto;
+max-width:500px;
+padding:15px;
+background:#fff5f7;
+border-radius:15px;
+}
+.yes{
+background:green;
+margin:10px;
+}
+.no{
+background:gray;
+position:absolute;
+margin:10px;
+}
+.footer{
+background:#fafafa;
+padding:30px;
+text-align:center;
+}
+.profile{
+width:100px;
+border-radius:50%;
+}
+.ticker{
+margin-top:10px;
+font-size:14px;
+color:#444;
+}
+.screenshot-mode{
+background:white !important;
+}
+</style>
+</head>
+
+<body class="radial">
+
+<div id="home" class="container">
+
+<div class="badge">
+🔥 Trending in India
+</div>
+
+<h1>Create & Unlock Your Valentine Surprise 💌</h1>
+
+<div class="counter" id="counter">8,400,000+ People Reached</div>
+<div id="countdown"></div>
+<div class="ticker" id="ticker"></div>
+
+<p>Select whom you want to send this emotional surprise to 💌</p>
+
+<select id="relationship">
+<option value="">Select Relationship</option>
+<option>Girlfriend</option>
+<option>Boyfriend</option>
+<option>Crush</option>
+<option>Wife</option>
+<option>Husband</option>
+</select>
+
+<input id="toName" placeholder="Receiver Name">
+<input id="fromName" placeholder="Your Name">
+<textarea id="message" placeholder="Write your emotional message"></textarea>
+
+<button onclick="openPopup()">Create & Unlock Your Valentine Surprise 💌</button>
+
+<div id="linkSection" style="display:none;">
+<input id="generatedLink" readonly>
+<br>
+<button onclick="copyLink()">Copy Link</button>
+<button onclick="shareWhatsApp()">WhatsApp Share</button>
+</div>
+
+</div>
+
+<div id="receiver" class="container" style="display:none;">
+
+<h2 id="receiverTitle"></h2>
+<p id="receiverMessage"></p>
+<div id="paragraphs"></div>
+
+<h3>7 Promises</h3>
+<div id="promises"></div>
+
+<h2>Will You Be Mine? ❤️</h2>
+<button class="yes" onclick="yesClick()">YES</button>
+<button class="no" id="noBtn">NO</button>
+
+<br><br>
+<button onclick="enableScreenshot()">Enable Screenshot Mode</button>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>Almost There… Unlock Your Valentine Surprise 🔐</h3>
+<br>
+<button onclick="openInsta()">Instagram</button>
+<br><br>
+<button onclick="openTelegram()">Telegram</button>
+<br><br>
+<button onclick="generateLink()">Unlock</button>
+</div>
+</div>
+
+<div class="footer">
+<img src="https://i.ibb.co/8g10Nt3C/Whats-App-Image-2026-01-29-at-12-58-00-PM.jpg" class="profile">
+<h3>ANUBHAVLABS ❤️</h3>
+<p>Email: anubhavworks1@gmail.com</p>
+<p>Bareilly, Uttar Pradesh, India</p>
+</div>
+
+<script>
+let surge=8400000;
+setInterval(()=>{
+surge+=Math.floor(Math.random()*100);
+let el=document.getElementById("counter");
+el.innerText=surge.toLocaleString()+"+ People Reached";
+if(surge>9000000) el.classList.add("glow");
+},2000);
+
+function updateCountdown(){
+let target=new Date("Feb 14, 2026 23:59:59 GMT+0530").getTime();
+let now=new Date().getTime();
+let diff=target-now;
+if(diff>0){
+let h=Math.floor(diff/(1000*60*60));
+let m=Math.floor((diff%(1000*60*60))/(1000*60));
+let s=Math.floor((diff%(1000*60))/1000);
+document.getElementById("countdown").innerHTML="⏳ "+h+"h "+m+"m "+s+"s left";
+}
+}
+setInterval(updateCountdown,1000);
+
+let names=["Priya from Pune","Rahul from Delhi","Anjali from Mumbai","Arjun from Bangalore","Riya from Bareilly"];
+setInterval(()=>{
+document.getElementById("ticker").innerText=names[Math.floor(Math.random()*names.length)]+" just created a Valentine wish ❤️";
+},3000);
+
+function openPopup(){
+document.getElementById("popup").style.display="flex";
+}
+
+function openInsta(){
+window.open("https://www.instagram.com/anubhavlabs","_blank");
+}
+
+function openTelegram(){
+window.open("https://t.me/Anubhavlabs","_blank");
+}
+
+function generateLink(){
+let relationship=document.getElementById("relationship").value;
+let toName=document.getElementById("toName").value;
+let fromName=document.getElementById("fromName").value;
+let message=document.getElementById("message").value;
+
+if(!relationship||!toName||!fromName||!message){
+alert("Please fill all fields");
+return;
+}
+
+let data=btoa(JSON.stringify({relationship,toName,fromName,message}));
+let url=window.location.origin+window.location.pathname+"?data="+data;
+document.getElementById("generatedLink").value=url;
+document.getElementById("linkSection").style.display="block";
+document.getElementById("popup").style.display="none";
+}
+
+function copyLink(){
+let copyText=document.getElementById("generatedLink");
+copyText.select();
+document.execCommand("copy");
+alert("Link Copied!");
+}
+
+function shareWhatsApp(){
+let url=document.getElementById("generatedLink").value;
+window.open("https://wa.me/?text="+encodeURIComponent("Someone sent you a Valentine Surprise ❤️ "+url));
+}
+
+function checkReceiver(){
+let params=new URLSearchParams(window.location.search);
+let data=params.get("data");
+if(data){
+let decoded=JSON.parse(atob(data));
+document.getElementById("home").style.display="none";
+document.getElementById("receiver").style.display="block";
+
+document.getElementById("receiverTitle").innerText=decoded.toName+", Someone Loves You ❤️";
+document.getElementById("receiverMessage").innerText=decoded.message+" — From "+decoded.fromName;
+
+let paragraphs=document.getElementById("paragraphs");
+paragraphs.innerHTML="";
+
+let r = decoded.relationship;
+let name = decoded.toName;
+let content = [];
+
+if(r==="Girlfriend"){
+content=[
+`The first time I saw you, ${name}, something inside me changed forever.`,
+`Every memory with you feels magical and unforgettable.`,
+`Even our silly moments mean the world to me.`,
+`Through every tough time, holding your hand made everything better.`,
+`I promise to love you deeper every single day.`
+];
+}
+else if(r==="Boyfriend"){
+content=[
+`When you entered my life, ${name}, everything felt brighter.`,
+`Your hugs feel like the safest place in the world.`,
+`Your smile is my favorite comfort.`,
+`You’ve stood beside me through everything.`,
+`I promise to stay loyal and love you endlessly.`
+];
+}
+else if(r==="Crush"){
+content=[
+`Somewhere between our talks, ${name}, you became special to me.`,
+`Seeing your name makes my heart race.`,
+`You bring a smile without even trying.`,
+`Maybe it’s a crush… but it feels beautiful.`,
+`I hope this becomes something forever.`
+];
+}
+else if(r==="Wife"){
+content=[
+`Marrying you was the best decision of my life, ${name}.`,
+`Your strength and love inspire me daily.`,
+`You are my home and my peace.`,
+`Through every struggle, you stayed strong.`,
+`I promise to cherish you forever.`
+];
+}
+else if(r==="Husband"){
+content=[
+`Holding your hand changed my life, ${name}.`,
+`Your love makes me feel safe and valued.`,
+`You are my calm in every storm.`,
+`Every day with you is a blessing.`,
+`I promise to stand beside you always.`
+];
+}
+
+content.forEach(p=>{
+paragraphs.innerHTML+=`<p style="max-width:600px;margin:15px auto;line-height:1.7;font-size:16px;">${p}</p>`;
+});
+
+let promises=document.getElementById("promises");
+let list=["Respect you","Support you","Protect you","Make you smile","Stay loyal","Grow together","Love forever"];
+list.forEach(p=>{
+promises.innerHTML+=`<div class='promise'>I promise to ${p}</div>`;
+});
+}
+}
+checkReceiver();
+
+function yesClick(){
+alert("She Said YES ❤️🔥");
+}
+
+let noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",function(){
+this.style.left=Math.random()*300+"px";
+this.style.top=Math.random()*300+"px";
+});
+
+function enableScreenshot(){
+document.body.classList.add("screenshot-mode");
+alert("Screenshot Mode Enabled ❤️");
+}
+</script>
+
+</body>
+</html>
